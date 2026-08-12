@@ -1,0 +1,326 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-11 23:00:00.000000",
+ "description": "Capitalizes a cost that was already booked to an expense account (typically freight or installation on a separate Purchase Invoice) into an existing Asset. Wraps ERPNext's Asset Value Adjustment so the journal entry and the revised depreciation schedule are produced by standard code.",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "asset",
+  "asset_name",
+  "asset_category",
+  "column_break_head",
+  "company",
+  "status",
+  "posting_date",
+  "section_break_invoice",
+  "purchase_invoice",
+  "purchase_invoice_item",
+  "invoice_item_code",
+  "invoice_item_description",
+  "column_break_invoice",
+  "expense_account",
+  "invoice_amount",
+  "already_capitalized",
+  "remaining_amount",
+  "section_break_amount",
+  "amount",
+  "finance_book",
+  "cost_center",
+  "column_break_amount",
+  "current_asset_value",
+  "new_asset_value",
+  "section_break_result",
+  "asset_value_adjustment",
+  "journal_entry",
+  "reversal_value_adjustment",
+  "reversal_journal_entry",
+  "column_break_result",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "ACAP-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "no_copy": 1,
+   "options": "ACAP-.YYYY.-",
+   "print_hide": 1,
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "asset",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Asset",
+   "options": "Asset",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "asset.asset_name",
+   "fieldname": "asset_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Asset Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "asset.asset_category",
+   "fieldname": "asset_category",
+   "fieldtype": "Link",
+   "label": "Asset Category",
+   "options": "Asset Category",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "asset.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nCapitalized\nReversed",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "description": "The date the correction is posted. Depreciation already booked before this date is untouched; the remaining schedule is recalculated from here.",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_invoice",
+   "fieldtype": "Section Break",
+   "label": "Cost Already Booked As Expense"
+  },
+  {
+   "fieldname": "purchase_invoice",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Purchase Invoice",
+   "options": "Purchase Invoice",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "description": "The specific invoice row being capitalized. Tracked by row, so the same cost cannot be capitalized twice.",
+   "fieldname": "purchase_invoice_item",
+   "fieldtype": "Data",
+   "label": "Purchase Invoice Row",
+   "reqd": 1
+  },
+  {
+   "fieldname": "invoice_item_code",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "invoice_item_description",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_invoice",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "The account the cost was originally charged to. It is credited by the correction, which is what nullifies the expense.",
+   "fieldname": "expense_account",
+   "fieldtype": "Link",
+   "label": "Original Expense Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "invoice_amount",
+   "fieldtype": "Currency",
+   "label": "Invoice Row Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "already_capitalized",
+   "fieldtype": "Currency",
+   "label": "Already Capitalized",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "remaining_amount",
+   "fieldtype": "Currency",
+   "label": "Still Capitalizable",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_amount",
+   "fieldtype": "Section Break",
+   "label": "Capitalization"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount To Capitalize",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "finance_book",
+   "fieldtype": "Link",
+   "label": "Finance Book",
+   "options": "Finance Book"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "column_break_amount",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Written down value before this correction.",
+   "fieldname": "current_asset_value",
+   "fieldtype": "Currency",
+   "label": "Asset Value Before",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "new_asset_value",
+   "fieldtype": "Currency",
+   "label": "Asset Value After",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_result",
+   "fieldtype": "Section Break",
+   "label": "Accounting Result"
+  },
+  {
+   "fieldname": "asset_value_adjustment",
+   "fieldtype": "Link",
+   "label": "Asset Value Adjustment",
+   "no_copy": 1,
+   "options": "Asset Value Adjustment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Journal Entry",
+   "no_copy": 1,
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reversal_value_adjustment",
+   "fieldtype": "Link",
+   "label": "Reversing Asset Value Adjustment",
+   "options": "Asset Value Adjustment",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Created when this capitalization is cancelled. The reversal is posted as a counter-adjustment rather than by cancelling the original, so both entries stay visible."
+  },
+  {
+   "fieldname": "reversal_journal_entry",
+   "fieldtype": "Link",
+   "label": "Reversing Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_result",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Asset Cost Capitalization",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-08-11 23:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Asset Ops",
+ "name": "Asset Cost Capitalization",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Asset Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "asset_name",
+ "track_changes": 1
+}

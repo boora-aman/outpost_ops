@@ -1,0 +1,170 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:title",
+ "creation": "2026-08-11 20:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "enabled",
+  "priority",
+  "column_break_scope",
+  "restrict_to_company",
+  "applies_to",
+  "item_group",
+  "item",
+  "section_break_format",
+  "batch_format",
+  "reset_counter_on",
+  "column_break_format",
+  "padding",
+  "start_from",
+  "format_help"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Rule Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "default": "0",
+   "description": "When several rules match an item, the rule with the highest priority wins.",
+   "fieldname": "priority",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Priority"
+  },
+  {
+   "fieldname": "column_break_scope",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Leave blank to apply the rule to every company. Named restrict_to_company rather than company on purpose: Frappe auto-fills any field named `company` from the session default, which would make a blank all-company rule impossible to save.",
+   "fieldname": "restrict_to_company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Restrict To Company",
+   "options": "Company"
+  },
+  {
+   "default": "All Items",
+   "fieldname": "applies_to",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Applies To",
+   "options": "All Items\nItem Group\nItem",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.applies_to == 'Item Group'",
+   "fieldname": "item_group",
+   "fieldtype": "Link",
+   "label": "Item Group",
+   "mandatory_depends_on": "eval:doc.applies_to == 'Item Group'",
+   "options": "Item Group"
+  },
+  {
+   "depends_on": "eval:doc.applies_to == 'Item'",
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "mandatory_depends_on": "eval:doc.applies_to == 'Item'",
+   "options": "Item"
+  },
+  {
+   "fieldname": "section_break_format",
+   "fieldtype": "Section Break",
+   "label": "Numbering Format"
+  },
+  {
+   "default": "{ITEM}-{YY}{MM}{DD}-{####}",
+   "description": "Example: <code>{ITEM}-{YY}{MM}{DD}-{####}</code> or <code>BATCH-{YYYY}-{#####}</code>",
+   "fieldname": "batch_format",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Batch Format",
+   "reqd": 1
+  },
+  {
+   "default": "Never",
+   "description": "Controls when the running serial goes back to the starting value.",
+   "fieldname": "reset_counter_on",
+   "fieldtype": "Select",
+   "label": "Reset Counter On",
+   "options": "Never\nDaily\nMonthly\nYearly",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_format",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Overrides the width implied by the <code>{####}</code> token. Leave 0 to use the token width.",
+   "fieldname": "padding",
+   "fieldtype": "Int",
+   "label": "Serial Padding"
+  },
+  {
+   "default": "1",
+   "fieldname": "start_from",
+   "fieldtype": "Int",
+   "label": "Start Serial From"
+  },
+  {
+   "fieldname": "format_help",
+   "fieldtype": "HTML",
+   "label": "Format Help",
+   "options": "<div class=\"text-muted small\"><p><b>Supported tokens</b></p><table class=\"table table-bordered table-sm\"><tr><td><code>{####}</code></td><td>Running serial. Number of <code>#</code> sets the zero padding.</td></tr><tr><td><code>{YYYY}</code> / <code>{YY}</code></td><td>Manufacturing year, 4 or 2 digits</td></tr><tr><td><code>{MM}</code> / <code>{DD}</code></td><td>Manufacturing month / day</td></tr><tr><td><code>{ITEM}</code></td><td>Item code</td></tr><tr><td><code>{ITEM_GROUP}</code></td><td>Item group</td></tr><tr><td><code>{ABBR}</code></td><td>Company abbreviation</td></tr><tr><td><code>{WO}</code></td><td>Work Order name</td></tr></table><p>A format without <code>{####}</code> is rejected, because the serial is what guarantees uniqueness.</p></div>"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-11 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Batch Ops",
+ "name": "Batch Numbering Setting",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Manufacturing Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Manufacturing User"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

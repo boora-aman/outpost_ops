@@ -1,0 +1,122 @@
+{
+ "actions": [],
+ "creation": "2026-08-12 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-08-12 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "HR Ops",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "name": "Offboarding Clearance Template",
+ "autoname": "field:title",
+ "allow_rename": 1,
+ "field_order": [
+  "title",
+  "enabled",
+  "priority",
+  "column_break_scope",
+  "department",
+  "designation",
+  "restrict_to_company",
+  "section_clearances",
+  "clearances"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Template Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Int",
+   "label": "Priority",
+   "default": "0",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_scope",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "designation",
+   "fieldtype": "Link",
+   "label": "Designation",
+   "options": "Designation",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "restrict_to_company",
+   "fieldtype": "Link",
+   "label": "Restrict To Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "section_clearances",
+   "fieldtype": "Section Break",
+   "label": "Clearance Areas"
+  },
+  {
+   "fieldname": "clearances",
+   "fieldtype": "Table",
+   "label": "Clearances",
+   "options": "Employee Clearance Item"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "email": 1,
+   "print": 1,
+   "share": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "email": 1,
+   "print": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1
+  }
+ ],
+ "track_changes": 1,
+ "description": "Which departments must sign off before an employee can be separated. Matched on Department + Designation, same rules as the onboarding template."
+}

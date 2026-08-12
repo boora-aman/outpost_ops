@@ -1,0 +1,354 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-08-12 00:10:00.000000",
+ "description": "Drives an employee's exit: resignation, notice period, department clearances, asset recovery, loan/advance settlement, exit interview and final separation. Creates and tracks the standard hrms Employee Separation, and holds the clearance data ERPNext has nowhere to keep.",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "employee",
+  "employee_name",
+  "department",
+  "designation",
+  "column_break_head",
+  "company",
+  "status",
+  "reporting_manager",
+  "reports_to_user",
+  "section_dates",
+  "resignation_date",
+  "notice_period_days",
+  "column_break_dates",
+  "last_working_date",
+  "exit_interview",
+  "section_clearance",
+  "clearances",
+  "section_assets",
+  "assets",
+  "section_dues",
+  "loan_outstanding",
+  "advance_outstanding",
+  "expense_claims_pending",
+  "column_break_dues",
+  "leave_balance_days",
+  "dues_refreshed_on",
+  "section_settlement",
+  "final_settlement_amount",
+  "final_settlement_status",
+  "column_break_settlement",
+  "separation",
+  "separation_status",
+  "section_meta",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "EOFF-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "no_copy": 1,
+   "options": "EOFF-.YYYY.-",
+   "print_hide": 1,
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "search_index": 1,
+   "set_only_once": 1
+  },
+  {
+   "fetch_from": "employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.department",
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Department",
+   "options": "Department",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.designation",
+   "fieldname": "designation",
+   "fieldtype": "Link",
+   "label": "Designation",
+   "options": "Designation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "employee.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Draft",
+   "description": "Separated is only reachable once every mandatory clearance is done.",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nNotice Period\nClearance Pending\nCleared\nSeparated\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.reports_to",
+   "fieldname": "reporting_manager",
+   "fieldtype": "Link",
+   "label": "Reporting Manager",
+   "options": "Employee",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reports_to_user",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Reporting Manager User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_dates",
+   "fieldtype": "Section Break",
+   "label": "Notice"
+  },
+  {
+   "default": "Today",
+   "fieldname": "resignation_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Resignation Date",
+   "reqd": 1
+  },
+  {
+   "default": "30",
+   "description": "Used to propose the last working date.",
+   "fieldname": "notice_period_days",
+   "fieldtype": "Int",
+   "label": "Notice Period (Days)"
+  },
+  {
+   "fieldname": "column_break_dates",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_working_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Last Working Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "exit_interview",
+   "fieldtype": "Link",
+   "label": "Exit Interview",
+   "options": "Exit Interview",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "section_clearance",
+   "fieldtype": "Section Break",
+   "label": "Department Clearance"
+  },
+  {
+   "description": "Filled from the matching Offboarding Clearance Template on submit.",
+   "fieldname": "clearances",
+   "fieldtype": "Table",
+   "label": "Clearances",
+   "options": "Employee Clearance Item",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "section_assets",
+   "fieldtype": "Section Break",
+   "label": "Asset Recovery"
+  },
+  {
+   "description": "Pre-filled with assets currently in this employee's custody.",
+   "fieldname": "assets",
+   "fieldtype": "Table",
+   "label": "Assets To Recover",
+   "options": "Employee Asset Recovery Item",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "section_dues",
+   "fieldtype": "Section Break",
+   "label": "Outstanding Dues"
+  },
+  {
+   "fieldname": "loan_outstanding",
+   "fieldtype": "Currency",
+   "label": "Employee Loan Outstanding",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "advance_outstanding",
+   "fieldtype": "Currency",
+   "label": "Employee Advance Unclaimed",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "expense_claims_pending",
+   "fieldtype": "Currency",
+   "label": "Expense Claims Unpaid",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "column_break_dues",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "leave_balance_days",
+   "fieldtype": "Float",
+   "label": "Leave Balance (Days)",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "dues_refreshed_on",
+   "fieldtype": "Datetime",
+   "label": "Dues Last Refreshed",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "section_settlement",
+   "fieldtype": "Section Break",
+   "label": "Final Settlement"
+  },
+  {
+   "fieldname": "final_settlement_amount",
+   "fieldtype": "Currency",
+   "label": "Final Settlement Amount",
+   "allow_on_submit": 1
+  },
+  {
+   "default": "Pending",
+   "fieldname": "final_settlement_status",
+   "fieldtype": "Select",
+   "label": "Final Settlement Status",
+   "options": "Pending\nProcessed\nPaid",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "column_break_settlement",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "The standard hrms document, created on submit. It owns the activity/task machinery.",
+   "fieldname": "separation",
+   "fieldtype": "Link",
+   "label": "Employee Separation",
+   "no_copy": 1,
+   "options": "Employee Separation",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "separation.boarding_status",
+   "fieldname": "separation_status",
+   "fieldtype": "Data",
+   "label": "Separation Task Status",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_meta",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Employee Offboarding",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-08-12 00:10:00.000000",
+ "modified_by": "Administrator",
+ "module": "HR Ops",
+ "name": "Employee Offboarding",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Employee"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "employee_name",
+ "track_changes": 1
+}

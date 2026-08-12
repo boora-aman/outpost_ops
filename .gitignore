@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+
+# Node / frontend
+node_modules/
+.vite/
+
+# Built frontend bundle.
+# Committed builds go stale and cause confusing "the fix isn't showing" reports.
+# Reviewers run `yarn build`, which is one line in the README.
+outpost_ops/public/shopfloor/
+
+# Playwright
+shopfloor-ui/test-results/
+shopfloor-ui/playwright-report/
+shopfloor-ui/blob-report/
+shopfloor-ui/.last-run.json
+
+# Local editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+*.swp

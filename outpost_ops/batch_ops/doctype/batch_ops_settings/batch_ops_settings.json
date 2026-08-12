@@ -1,0 +1,102 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-08-11 20:20:00.000000",
+ "description": "Switches for the pre-production batch flow. Every enforcement rule is a setting rather than hardcoded behaviour, so the client can relax it per site without a code change.",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_enforcement",
+  "enforce_batch_assignment",
+  "auto_fill_batch",
+  "column_break_1",
+  "block_provisional_batch",
+  "enforce_company_isolation",
+  "section_realtime",
+  "realtime_enabled"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_enforcement",
+   "fieldtype": "Section Break",
+   "label": "Production Enforcement"
+  },
+  {
+   "default": "1",
+   "description": "Require a submitted Production Batch Assignment before a Manufacture Stock Entry may be submitted for a batch-tracked finished good.",
+   "fieldname": "enforce_batch_assignment",
+   "fieldtype": "Check",
+   "label": "Enforce Batch Assignment Before Manufacture"
+  },
+  {
+   "default": "1",
+   "description": "When a Manufacture Stock Entry has no batch on the finished-goods row, fill in the oldest assignment of that Work Order that still has quantity pending.",
+   "fieldname": "auto_fill_batch",
+   "fieldtype": "Check",
+   "label": "Auto-fill Assigned Batch"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "description": "Refuse any transaction that uses a batch whose number is only reserved for a label (no production recorded yet).",
+   "fieldname": "block_provisional_batch",
+   "fieldtype": "Check",
+   "label": "Block Provisional Batches In Transactions"
+  },
+  {
+   "default": "1",
+   "description": "Refuse any transaction where the batch belongs to a different company than the document.",
+   "fieldname": "enforce_company_isolation",
+   "fieldtype": "Check",
+   "label": "Enforce Company Isolation On Batches"
+  },
+  {
+   "fieldname": "section_realtime",
+   "fieldtype": "Section Break",
+   "label": "Shop Floor"
+  },
+  {
+   "default": "1",
+   "description": "Publish production events over the realtime channel so the shop-floor app updates without a refresh.",
+   "fieldname": "realtime_enabled",
+   "fieldtype": "Check",
+   "label": "Publish Realtime Production Events"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-08-11 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Batch Ops",
+ "name": "Batch Ops Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Manufacturing Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

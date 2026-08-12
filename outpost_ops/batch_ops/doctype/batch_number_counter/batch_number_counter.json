@@ -1,0 +1,80 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:counter_key",
+ "creation": "2026-08-11 20:00:00.000000",
+ "description": "Holds the running serial for a Batch Numbering Setting. One row per reset-scope; the row is locked with SELECT ... FOR UPDATE while a batch number is issued, which is what prevents duplicate batch numbers under concurrent requests.",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "counter_key",
+  "numbering_setting",
+  "column_break_1",
+  "scope_label",
+  "last_value"
+ ],
+ "fields": [
+  {
+   "description": "Identity of the reset-scope, e.g. <code>RULE::ITEM::2026-08-11</code>. Unique, so the database itself refuses two counters for the same scope.",
+   "fieldname": "counter_key",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Counter Key",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "numbering_setting",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Numbering Setting",
+   "options": "Batch Numbering Setting",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "scope_label",
+   "fieldtype": "Data",
+   "label": "Scope",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "last_value",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Last Issued Serial",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-08-11 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Batch Ops",
+ "name": "Batch Number Counter",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Manufacturing Manager"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

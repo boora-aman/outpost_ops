@@ -1,0 +1,92 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-08-12 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "activity_name",
+  "responsible_role",
+  "responsible_user",
+  "begin_on_day",
+  "duration_days",
+  "escalate_after_days",
+  "required_for_employee_creation",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "activity_name",
+   "fieldtype": "Data",
+   "label": "Activity",
+   "in_list_view": 1,
+   "reqd": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "responsible_role",
+   "fieldtype": "Link",
+   "label": "Responsible Role",
+   "options": "Role",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "responsible_user",
+   "fieldtype": "Link",
+   "label": "Responsible User",
+   "options": "User",
+   "description": "Overrides the role. Leave blank to assign every holder of the role, which is what the standard boarding engine does."
+  },
+  {
+   "fieldname": "begin_on_day",
+   "fieldtype": "Int",
+   "label": "Begin On Day",
+   "default": "0",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Days after the boarding start date."
+  },
+  {
+   "fieldname": "duration_days",
+   "fieldtype": "Int",
+   "label": "Duration (Days)",
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "escalate_after_days",
+   "fieldtype": "Int",
+   "label": "Escalate After (Days)",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Days past the due date before the task owner's manager is notified. 0 uses the default in HR Ops Settings."
+  },
+  {
+   "fieldname": "required_for_employee_creation",
+   "fieldtype": "Check",
+   "label": "Blocks Employee Creation",
+   "description": "The Employee record cannot be created until this activity is done."
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-08-12 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "HR Ops",
+ "name": "Onboarding Task Requirement",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "description": "One onboarding activity. Expanded into the standard Employee Boarding Activity table, so ERPNext still creates and tracks the actual Task."
+}
